@@ -1,0 +1,4 @@
+# Plaintext data about living people and raw research never get committed.
+private/
+research/
+.DS_Store

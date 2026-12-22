@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Houghton George Family Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#view=tree">
+    <span class="brand-mark">❦</span>
+    <span class="brand-text"><span class="brand-title">The Houghton George Family Tree</span><span class="brand-sub">A sourced family archive</span></span>
+  </a>
+  <nav class="views" id="views">
+    <button data-view="tree">Tree</button>
+    <button data-view="fan">Fan</button>
+    <button data-view="notables">Notables</button>
+    <button data-view="timeline">Timeline</button>
+    <button data-view="sources">Archive</button>
+    <button data-view="research">Research</button>
+  </nav>
+  <div class="tools">
+    <div class="search">
+      <input id="search" type="search" placeholder="Search people…" autocomplete="off">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <span id="viewing-as" class="viewing-as"></span>
+    <button id="unlock" class="unlock" title="Unlock details of living people">🔒 Living</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-tree" class="view">
+    <div class="tree-controls">
+      <button id="home" title="Center on the home person">⌂ Home</button>
+      <label>Ancestors <input id="gens" type="range" min="1" max="12" value="5"><span id="gens-val">5</span></label>
+      <label>Descendants <input id="dgens" type="range" min="0" max="4" value="2"><span id="dgens-val">2</span></label>
+      <span class="hint">Click a card for details · double-click to re-center · scroll to zoom</span>
+    </div>
+    <svg id="tree-svg"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section id="view-fan" class="view">
+    <div class="tree-controls">
+      <button id="fan-home">⌂ Home</button>
+      <label>Generations <input id="fan-gens" type="range" min="3" max="12" value="8"><span id="fan-gens-val">8</span></label>
+      <span class="hint">Each ring is a generation. Gold edges mark notable ancestors.</span>
+    </div>
+    <svg id="fan-svg"></svg>
+  </section>
+  <section id="view-notables" class="view scroll"><div class="page" id="notables"></div></section>
+  <section id="view-timeline" class="view scroll"><div class="page wide" id="timeline"></div></section>
+  <section id="view-sources" class="view scroll"><div class="page" id="sources"></div></section>
+  <section id="view-research" class="view scroll"><div class="page" id="research"></div></section>
+</main>
+
+<aside id="panel" class="panel" hidden>
+  <button class="panel-close" id="panel-close" aria-label="Close">×</button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="modal" class="modal" hidden>
+  <form id="unlock-form" class="modal-card">
+    <h2>Unlock living relatives</h2>
+    <p>Details of living people are encrypted. Enter the family password to view them on this device.</p>
+    <input id="pw" type="password" placeholder="Family password" autocomplete="current-password">
+    <p class="err" id="pw-err"></p>
+    <div class="row"><button type="button" id="pw-cancel">Cancel</button><button type="submit" class="primary">Unlock</button></div>
+  </form>
+</div>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
